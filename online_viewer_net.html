@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Short Stories</title>
+<style>
+body{font-family:Arial;margin:0;background:#f5f5f5}
+header{background:#ff4d4d;color:#fff;padding:20px;text-align:center}
+.container{max-width:900px;margin:auto;padding:20px}
+.story{background:#fff;padding:20px;margin-bottom:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+button{background:#ff4d4d;color:#fff;border:none;padding:10px 15px;border-radius:6px;cursor:pointer}
+input,textarea{width:100%;padding:10px;margin:10px 0;border-radius:6px;border:1px solid #ccc}
+.admin{background:#fff;padding:20px;border-radius:10px;margin-bottom:30px}
+footer{text-align:center;padding:20px;background:#222;color:#fff}
+</style>
+</head>
+<body><header>
+<h1>📚 Daily Short Stories</h1>
+<p>नई कहानी हर दिन</p>
+</header><div class="container"><div class="admin">
+<h2>Add New Story</h2>
+<input id="title" placeholder="Story title">
+<textarea id="content" rows="5" placeholder="Write your story..."></textarea>
+<button onclick="addStory()">Publish Story</button>
+</div><div id="stories"></div></div><footer>
+<p>© 2026 Daily Short Stories</p>
+</footer><script>
+let stories = JSON.parse(localStorage.getItem('stories')) || [];
+
+function renderStories(){
+const container = document.getElementById('stories');
+container.innerHTML = '';
+stories.reverse().forEach(s=>{
+const div=document.createElement('div');
+div.className='story';
+div.innerHTML=`<h3>${s.title}</h3><p>${s.content}</p>`;
+container.appendChild(div);
+});
+}
+
+function addStory(){
+const title=document.getElementById('title').value;
+const content=document.getElementById('content').value;
+
+if(!title||!content) return alert('Fill all fields');
+
+stories.push({title,content});
+localStorage.setItem('stories',JSON.stringify(stories));
+
+renderStories();
+
+document.getElementById('title').value='';
+document.getElementById('content').value='';
+}
+
+renderStories();
+</script></body>
+</html>
